@@ -1,0 +1,475 @@
+@import "tailwindcss";
+
+@theme {
+  /* Exact 6-Color Palette from Reference Image */
+  --color-espresso: #4A3A34;
+  --color-mocha: #77574A;
+  --color-caramel: #A8836C;
+  --color-latte: #D0AE92;
+  --color-oat: #EBD7BE;
+  --color-foam: #F9F2E4;
+  --color-paper: #FFFFFF;
+
+  --color-danger: #A63A30;
+  --color-danger-bg: #FBECE9;
+  --color-success: #2D6A4F;
+  --color-success-bg: #E9F5EE;
+  --color-warning: #946224;
+  --color-warning-bg: #FCF4E4;
+
+  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #EBD7BE;
+    color: #4A3A34;
+    font-size: 15px;
+    line-height: 1.62;
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    /* Atmospheric multi-stop gradient inspired directly by the reference palette poster */
+    background:
+      radial-gradient(95% 85% at 24% 12%, #F9F2E4 0%, rgba(235, 215, 190, 0.82) 52%, rgba(208, 174, 146, 0.55) 100%),
+      linear-gradient(160deg, #F9F2E4 0%, #EBD7BE 48%, #D0AE92 88%, #A8836C 100%);
+    background-attachment: fixed;
+    color: #4A3A34;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    letter-spacing: -0.015em;
+    line-height: 1.38;
+  }
+
+  button,
+  [role="button"],
+  select,
+  a {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+}
+
+/* --- Signature Coffee Gradient Surfaces & Controls --- */
+
+/* Top navigation bar: translucent warm foam-to-oat silk */
+.bg-topbar-gradient {
+  background: linear-gradient(
+    90deg,
+    rgba(249, 242, 228, 0.94) 0%,
+    rgba(235, 215, 190, 0.86) 55%,
+    rgba(249, 242, 228, 0.94) 100%
+  );
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(168, 131, 108, 0.28);
+}
+
+/* Right register panel: luminous cream fading gently into warm oat */
+.bg-panel-gradient {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.93) 0%,
+    rgba(249, 242, 228, 0.95) 62%,
+    rgba(235, 215, 190, 0.72) 100%
+  );
+  backdrop-filter: blur(12px);
+}
+
+/* Menu & content cards: soft pure-paper to steamed-foam sheen */
+.surface-card {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.95) 0%,
+    rgba(249, 242, 228, 0.9) 100%
+  );
+  border: 1px solid rgba(208, 174, 146, 0.58);
+  box-shadow: 0 6px 20px -6px rgba(74, 58, 52, 0.08);
+}
+
+.surface-card-hover {
+  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+}
+
+.surface-card-hover:hover {
+  background: linear-gradient(180deg, #FFFFFF 0%, #F9F2E4 100%);
+  border-color: #A8836C;
+  box-shadow: 0 12px 28px -8px rgba(74, 58, 52, 0.16);
+  transform: translateY(-1px);
+}
+
+/* Modal dialog surface */
+.modal-surface {
+  background: linear-gradient(180deg, #FFFFFF 0%, #F9F2E4 100%);
+  border: 1px solid rgba(208, 174, 146, 0.7);
+  box-shadow: 0 24px 48px -12px rgba(74, 58, 52, 0.28);
+}
+
+/* Primary Roast Espresso -> Mocha Bark tactile gradient button */
+.btn-roast {
+  background: linear-gradient(135deg, #4A3A34 0%, #63483E 52%, #77574A 100%);
+  color: #F9F2E4;
+  box-shadow:
+    0 6px 16px -4px rgba(74, 58, 52, 0.36),
+    inset 0 1px 0 rgba(249, 242, 228, 0.18);
+  transition: filter 0.16s ease, transform 0.16s ease, opacity 0.16s ease;
+}
+
+.btn-roast:hover:not(:disabled) {
+  filter: brightness(1.07);
+}
+
+.btn-roast:disabled {
+  background: linear-gradient(135deg, #D0AE92 0%, #EBD7BE 100%);
+  color: rgba(74, 58, 52, 0.48);
+  box-shadow: none;
+}
+
+/* Hero / Callout banner using full deep roast -> mocha -> caramel gradient */
+.bg-roast-banner {
+  background: linear-gradient(125deg, #4A3A34 0%, #77574A 55%, #A8836C 100%);
+  color: #F9F2E4;
+  box-shadow: 0 10px 26px -8px rgba(74, 58, 52, 0.28);
+}
+
+/* Soft Oat -> Latte Sand warm container gradient */
+.bg-sand-gradient {
+  background: linear-gradient(145deg, rgba(249, 242, 228, 0.9) 0%, rgba(235, 215, 190, 0.78) 100%);
+  border: 1px solid rgba(208, 174, 146, 0.55);
+}
+
+/* Segmented track in warm oat-to-latte */
+.bg-segment-track {
+  background: linear-gradient(180deg, rgba(235, 215, 190, 0.75) 0%, rgba(208, 174, 146, 0.42) 100%);
+  border: 1px solid rgba(208, 174, 146, 0.5);
+}
+
+/* Proportional Sans-Serif Tabular Numerals */
+.num-tabular {
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Monospace strictly for receipt paper & SKU codes */
+.font-receipt {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle warm scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(168, 131, 108, 0.45);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #77574A;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.touch-target {
+  min-height: 44px;
+  min-width: 44px;
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .touch-target-md {
+    min-height: 48px;
+  }
+}
+
+@keyframes fadeInModal {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes drawerUp {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeInModal 0.16s ease-out forwards;
+}
+
+.animate-drawer-up {
+  animation: drawerUp 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* --- Initial Brand Loading Splash Screen Animations --- */
+.splash-emblem-wrap {
+  animation: splashEmblemEnter 0.85s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.splash-glow {
+  position: absolute;
+  inset: -14px;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(235, 215, 190, 0.22) 0%, rgba(208, 174, 146, 0) 70%);
+  animation: splashGlowPulse 2s ease-in-out infinite;
+}
+
+.splash-border-draw {
+  stroke-dasharray: 170;
+  stroke-dashoffset: 170;
+  animation: splashStrokeDraw 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.05s forwards;
+}
+
+.splash-bean {
+  transform-origin: 24px 24px;
+  opacity: 0;
+  animation: splashBeanPop 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.12s forwards;
+}
+
+.splash-bean-crease {
+  stroke-dasharray: 28;
+  stroke-dashoffset: 28;
+  animation: splashStrokeDraw 0.65s ease-out 0.35s forwards;
+}
+
+.splash-orbit-back {
+  stroke-dasharray: 52;
+  stroke-dashoffset: 52;
+  opacity: 0.55;
+  animation: splashStrokeDraw 0.75s cubic-bezier(0.33, 1, 0.68, 1) 0.25s forwards;
+}
+
+.splash-orbit-front {
+  stroke-dasharray: 52;
+  stroke-dashoffset: 52;
+  animation: splashStrokeDraw 0.8s cubic-bezier(0.33, 1, 0.68, 1) 0.42s forwards;
+}
+
+.splash-star {
+  transform-origin: 36.8px 12px;
+  opacity: 0;
+  animation: splashStarBloom 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 0.72s forwards;
+}
+
+.splash-title {
+  opacity: 0;
+  transform: translateY(105%);
+  animation: splashTextSlideUp 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.26s forwards;
+}
+
+.splash-subtitle-wrap {
+  opacity: 0;
+  transform: translateY(8px);
+  animation: splashSubtitleFade 0.7s ease-out 0.48s forwards;
+}
+
+.splash-progress-track {
+  width: 148px;
+  height: 2px;
+  border-radius: 9999px;
+  background: rgba(249, 242, 228, 0.16);
+  overflow: hidden;
+  opacity: 0;
+  animation: splashSubtitleFade 0.5s ease-out 0.35s forwards;
+}
+
+.splash-progress-fill {
+  height: 100%;
+  width: 100%;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #A8836C 0%, #EBD7BE 50%, #F9F2E4 100%);
+  transform-origin: left center;
+  transform: scaleX(0);
+  animation: splashProgressFill 1.45s cubic-bezier(0.22, 1, 0.36, 1) 0.2s forwards;
+}
+
+@keyframes splashEmblemEnter {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.88);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes splashBeanPop {
+  from {
+    opacity: 0;
+    transform: rotate(-26deg) scale(0.76);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(-26deg) scale(1);
+  }
+}
+
+@keyframes splashStrokeDraw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes splashStarBloom {
+  from {
+    opacity: 0;
+    transform: scale(0) rotate(-35deg);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes splashTextSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(105%);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes splashSubtitleFade {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes splashProgressFill {
+  0% {
+    transform: scaleX(0);
+  }
+  65% {
+    transform: scaleX(0.82);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes splashGlowPulse {
+  0%, 100% {
+    opacity: 0.7;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #splash-screen *,
+  .splash-emblem-wrap,
+  .splash-title,
+  .splash-subtitle-wrap,
+  .splash-progress-fill {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+  }
+}
+
+@media print {
+  #splash-screen {
+    display: none !important;
+  }
+}
+
+/* Thermal Paper Preview Styling on Screen */
+.thermal-paper-58 {
+  width: 286px;
+  max-width: 100%;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  line-height: 1.5;
+}
+
+.thermal-paper-80 {
+  width: 368px;
+  max-width: 100%;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  line-height: 1.55;
+}
+
+/* Dedicated Thermal Print CSS */
+#thermal-print-root {
+  display: none;
+}
+
+@media print {
+  @page {
+    margin: 0;
+  }
+
+  html,
+  body {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  #app,
+  #dialog-root,
+  #toast-root {
+    display: none !important;
+  }
+
+  #thermal-print-root {
+    display: block !important;
+    background: #FFFFFF !important;
+    color: #000000 !important;
+    font-family: "IBM Plex Mono", monospace !important;
+    padding: 3mm 2.5mm !important;
+  }
+
+  #thermal-print-root .print-58mm {
+    width: 54mm !important;
+    font-size: 10px !important;
+    line-height: 1.4 !important;
+  }
+
+  #thermal-print-root .print-80mm {
+    width: 74mm !important;
+    font-size: 11.5px !important;
+    line-height: 1.45 !important;
+  }
+}

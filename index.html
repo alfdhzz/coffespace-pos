@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#4A3A34" />
+  <meta name="description" content="Coffee Space POS — Sistem Kasir Kedai Kopi" />
+  <title>Coffee Space — Kasir POS</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    /* Critical inline style so splash backdrop renders on frame 0 without white flash */
+    #splash-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background:
+        radial-gradient(80% 70% at 50% 42%, #77574A 0%, #5B433B 48%, #4A3A34 100%);
+      color: #F9F2E4;
+      transition: opacity 0.48s cubic-bezier(0.22, 1, 0.36, 1), transform 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #splash-screen.splash-exit {
+      opacity: 0;
+      transform: scale(1.025);
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body class="text-espresso antialiased selection:bg-caramel/25 selection:text-espresso">
+  <!-- Initial Brand Loading Splash Screen -->
+  <div id="splash-screen" role="status" aria-live="polite" aria-label="Memuat Coffee Space POS">
+    <div class="splash-inner flex flex-col items-center text-center px-6">
+      <!-- Animated Bespoke Coffee Space Emblem -->
+      <div class="splash-emblem-wrap relative mb-6">
+        <div class="splash-glow"></div>
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="82"
+          height="82"
+          viewBox="0 0 48 48"
+          fill="none"
+          class="splash-svg relative block"
+          aria-hidden="true"
+        >
+          <defs>
+            <linearGradient id="splashCrestGrad" x1="4" y1="4" x2="44" y2="44" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#F9F2E4" stop-opacity="0.16"/>
+              <stop offset="55%" stop-color="#D0AE92" stop-opacity="0.12"/>
+              <stop offset="100%" stop-color="#4A3A34" stop-opacity="0.35"/>
+            </linearGradient>
+            <linearGradient id="splashOrbitGrad" x1="8" y1="34" x2="40" y2="14" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#D0AE92"/>
+              <stop offset="55%" stop-color="#F9F2E4"/>
+              <stop offset="100%" stop-color="#EBD7BE"/>
+            </linearGradient>
+          </defs>
+
+          <!-- Tactile Translucent Crest -->
+          <rect x="2" y="2" width="44" height="44" rx="13" fill="url(#splashCrestGrad)"/>
+          <rect class="splash-border-draw" x="2.75" y="2.75" width="42.5" height="42.5" rx="12.25" stroke="#EBD7BE" stroke-opacity="0.38" stroke-width="1"/>
+
+          <!-- Back Orbit Arc -->
+          <path
+            class="splash-orbit-back"
+            d="M10.4 31.2 C7.8 26.3, 12.6 18.8, 21.1 14.3 C29.6 9.8, 38.6 10.1, 41.2 15.0"
+            stroke="url(#splashOrbitGrad)"
+            stroke-width="1.65"
+            stroke-linecap="round"
+          />
+
+          <!-- Sculpted Coffee Bean -->
+          <g class="splash-bean" transform="rotate(-26 24 24)">
+            <ellipse cx="24" cy="24" rx="7.8" ry="10.8" fill="#F9F2E4"/>
+            <path
+              class="splash-bean-crease"
+              d="M24 13.2 C21.2 18.2, 26.8 29.8, 24 34.8"
+              stroke="#4A3A34"
+              stroke-width="2.2"
+              stroke-linecap="round"
+            />
+          </g>
+
+          <!-- Front Orbit Arc -->
+          <path
+            class="splash-orbit-front"
+            d="M41.2 15.0 C43.8 19.9, 39.0 27.4, 30.5 31.9 C22.0 36.4, 13.0 36.1, 10.4 31.2"
+            stroke="url(#splashOrbitGrad)"
+            stroke-width="1.9"
+            stroke-linecap="round"
+          />
+
+          <!-- 4-Point Crema Star -->
+          <path
+            class="splash-star"
+            d="M36.8 9.2 L37.55 11.25 L39.6 12.0 L37.55 12.75 L36.8 14.8 L36.05 12.75 L34.0 12.0 L36.05 11.25 Z"
+            fill="#F9F2E4"
+          />
+        </svg>
+      </div>
+
+      <!-- Masked Brand Title Reveal -->
+      <div class="overflow-hidden py-0.5">
+        <h1 class="splash-title font-bold text-[22px] sm:text-[25px] tracking-[0.2em] uppercase text-[#F9F2E4]">
+          COFFEE SPACE
+        </h1>
+      </div>
+
+      <!-- Editorial Divider with 4-Point Star & Subtitle -->
+      <div class="splash-subtitle-wrap flex flex-col items-center mt-2.5">
+        <div class="flex items-center gap-3 opacity-75">
+          <span class="w-8 h-px bg-[#D0AE92]"></span>
+          <span class="text-[9px] text-[#EBD7BE] leading-none">&#10022;</span>
+          <span class="w-8 h-px bg-[#D0AE92]"></span>
+        </div>
+        <p class="text-[11px] tracking-[0.22em] uppercase text-[#EBD7BE]/85 mt-2.5 font-medium">
+          Roastery &amp; Cashier System
+        </p>
+      </div>
+
+      <!-- Silky Hairline Loading Bar -->
+      <div class="splash-progress-track mt-7">
+        <div class="splash-progress-fill"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main POS Workspace -->
+  <div id="app" class="min-h-dvh md:h-dvh md:overflow-hidden flex flex-col"></div>
+
+  <!-- Dedicated Thermal Print Area (Visible only during @media print) -->
+  <div id="thermal-print-root" aria-hidden="true"></div>
+
+  <!-- Custom Branded Confirmation & Alert Dialog Root -->
+  <div id="dialog-root"></div>
+
+  <!-- Refined Toast Notification Stack (Top-Right on Desktop, Top-Center on Mobile) -->
+  <div id="toast-root" class="fixed top-4 sm:top-20 inset-x-4 sm:left-auto sm:right-6 z-[95] flex flex-col gap-2.5 pointer-events-none sm:w-[360px]"></div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
